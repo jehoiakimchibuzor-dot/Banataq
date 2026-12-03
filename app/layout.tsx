@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import Header from "./components/Header";
 
 export const metadata: Metadata = {
   title: "Banataq · Procurement Agent",
@@ -19,6 +20,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <span className="sparkle sparkle-2" />
           <span className="sparkle sparkle-3" />
         </div>
+        <Header />
         {children}
       </body>
     </html>
