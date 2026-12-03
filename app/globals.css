@@ -96,53 +96,67 @@ body {
 .bubble-layer .bubble {
   position: absolute;
   border-radius: 50%;
-  opacity: 0.32;
+  opacity: 0.55;
   will-change: transform;
   animation-timing-function: ease-in-out;
   animation-iteration-count: infinite;
   animation-direction: alternate;
+  /* translucent glass: faint tinted fill, bright edge, soft inner glow */
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
+}
+
+.bubble-layer .bubble::after {
+  content: "";
+  position: absolute;
+  top: 14%; left: 18%;
+  width: 30%; height: 24%;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.55);
+  filter: blur(4px);
 }
 
 .bubble-layer .bubble-1 {
   width: 90px; height: 90px;
   top: 8%; left: 12%;
-  background: radial-gradient(circle at 32% 28%, #ffd1d6, #fb7185 60%, #e11d48);
-  box-shadow: inset -8px -10px 18px rgba(120, 20, 40, 0.28), 0 12px 28px rgba(225, 29, 72, 0.18);
+  background: radial-gradient(circle at 32% 28%, rgba(255,209,214,0.5), rgba(251,113,133,0.18) 60%, rgba(225,29,72,0.06));
+  box-shadow: inset -8px -10px 18px rgba(120,20,40,0.1), inset 4px 6px 14px rgba(255,255,255,0.35), 0 12px 28px rgba(225,29,72,0.08);
   animation-name: float1; animation-duration: 18s;
 }
 .bubble-layer .bubble-2 {
   width: 64px; height: 64px;
   top: 26%; right: 16%;
-  background: radial-gradient(circle at 32% 28%, #ddd6fe, #a78bfa 60%, #7c3aed);
-  box-shadow: inset -6px -8px 14px rgba(80, 30, 140, 0.3), 0 10px 24px rgba(124, 58, 237, 0.2);
+  background: radial-gradient(circle at 32% 28%, rgba(221,214,254,0.5), rgba(167,139,250,0.18) 60%, rgba(124,58,237,0.06));
+  box-shadow: inset -6px -8px 14px rgba(80,30,140,0.1), inset 3px 5px 12px rgba(255,255,255,0.35), 0 10px 24px rgba(124,58,237,0.08);
   animation-name: float2; animation-duration: 22s;
 }
 .bubble-layer .bubble-3 {
   width: 110px; height: 110px;
   bottom: 12%; left: 18%;
-  background: radial-gradient(circle at 32% 28%, #bae6fd, #38bdf8 60%, #0284c7);
-  box-shadow: inset -10px -12px 20px rgba(10, 80, 130, 0.3), 0 14px 30px rgba(2, 132, 199, 0.2);
+  background: radial-gradient(circle at 32% 28%, rgba(186,230,253,0.5), rgba(56,189,248,0.18) 60%, rgba(2,132,199,0.06));
+  box-shadow: inset -10px -12px 20px rgba(10,80,130,0.1), inset 5px 7px 16px rgba(255,255,255,0.35), 0 14px 30px rgba(2,132,199,0.08);
   animation-name: float3; animation-duration: 26s;
 }
 .bubble-layer .bubble-4 {
   width: 52px; height: 52px;
   top: 52%; right: 8%;
-  background: radial-gradient(circle at 32% 28%, #fed7aa, #fb923c 60%, #ea580c);
-  box-shadow: inset -6px -8px 12px rgba(140, 60, 10, 0.3), 0 8px 20px rgba(234, 88, 12, 0.2);
+  background: radial-gradient(circle at 32% 28%, rgba(254,215,170,0.5), rgba(251,146,60,0.18) 60%, rgba(234,88,12,0.06));
+  box-shadow: inset -6px -8px 12px rgba(140,60,10,0.1), inset 3px 5px 10px rgba(255,255,255,0.35), 0 8px 20px rgba(234,88,12,0.08);
   animation-name: float4; animation-duration: 16s;
 }
 .bubble-layer .bubble-5 {
   width: 76px; height: 76px;
   bottom: 28%; right: 22%;
-  background: radial-gradient(circle at 32% 28%, #a7f3d0, #34d399 60%, #059669);
-  box-shadow: inset -8px -10px 16px rgba(10, 100, 60, 0.3), 0 10px 24px rgba(5, 150, 105, 0.18);
+  background: radial-gradient(circle at 32% 28%, rgba(167,243,208,0.5), rgba(52,211,153,0.18) 60%, rgba(5,150,105,0.06));
+  box-shadow: inset -8px -10px 16px rgba(10,100,60,0.1), inset 4px 6px 12px rgba(255,255,255,0.35), 0 10px 24px rgba(5,150,105,0.08);
   animation-name: float5; animation-duration: 24s;
 }
 .bubble-layer .bubble-6 {
   width: 48px; height: 48px;
   top: 38%; left: 6%;
-  background: radial-gradient(circle at 32% 28%, #fbcfe8, #f472b6 60%, #db2777);
-  box-shadow: inset -5px -7px 12px rgba(130, 20, 80, 0.3), 0 8px 18px rgba(219, 39, 119, 0.18);
+  background: radial-gradient(circle at 32% 28%, rgba(251,207,232,0.5), rgba(244,114,182,0.18) 60%, rgba(219,39,119,0.06));
+  box-shadow: inset -5px -7px 12px rgba(130,20,80,0.1), inset 3px 4px 10px rgba(255,255,255,0.35), 0 8px 18px rgba(219,39,119,0.08);
   animation-name: float6; animation-duration: 20s;
 }
 
@@ -544,7 +558,12 @@ body[data-theme="dark"] {
 /* Keep bubbles alive in dark mode; hide only the cream clouds and sparkles. */
 [data-theme="dark"] .decor .cloud,
 [data-theme="dark"] .decor .sparkle { display: none !important; }
-[data-theme="dark"] .bubble-layer .bubble { opacity: 0.2; }
+[data-theme="dark"] .bubble-layer .bubble {
+  opacity: 0.38;
+  border-color: rgba(255, 255, 255, 0.22);
+  background: radial-gradient(circle at 32% 28%, rgba(255,255,255,0.12), rgba(255,255,255,0.03) 60%, transparent);
+}
+[data-theme="dark"] .bubble-layer .bubble::after { background: rgba(255, 255, 255, 0.18); }
 
 [data-theme="dark"] main {
   margin: 1.25rem auto;
