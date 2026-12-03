@@ -5,17 +5,30 @@ const config: Config = {
     "./app/**/*.{js,ts,jsx,tsx,mdx}",
     "./components/**/*.{js,ts,jsx,tsx,mdx}",
   ],
+  darkMode: ["class", '[data-theme="dark"]'],
   theme: {
     extend: {
       colors: {
-        // Light glass palette. `ink` is the page backdrop; `text-ink`
-        // is mapped to a dark navy in globals.css for readable type.
-        ink: "#F6F7FB",
-        panel: "#FFFFFF",
-        champagne: "#E15B52",
+        // Solid concrete palette for the new non‑glass UI.
+        ink: "#0f172a",
+        panel: "#f8fafc",
+        border: "#e2e8f0",
+        card: "#f8fafc",
+        accent: "#e15b52",
+        // Dark-mode overrides (applied when .dark class is on <html> OR [data-theme="dark"])
+        dark: {
+          background: "#0f172a",
+          foreground: "#f8fafc",
+          muted: "#64748b",
+          subtle: "#94a3b8",
+          card: "#1e293b",
+          card_soft: "#0f172a",
+          border: "#334155",
+          accent: "#f87171",
+        },
       },
       boxShadow: {
-        lift: "0 20px 60px rgba(15,23,42,0.10)",
+        lift: "0 2px 8px rgba(0,0,0,0.04)",
       },
     },
   },

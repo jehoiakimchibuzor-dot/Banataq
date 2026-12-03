@@ -1,21 +1,29 @@
 const steps = [
   {
     n: "01",
+    icon: "📝",
+    tile: "tile-violet",
     title: "Paste the messy list",
     body: "Write it exactly how you would send it on WhatsApp. The agent turns it into clean, editable items.",
   },
   {
     n: "02",
+    icon: "💬",
+    tile: "tile-coral",
     title: "Reach every supplier",
     body: "WhatsApp, email, Instagram, Messenger or manual concierge. Suppliers never install an app or sign up.",
   },
   {
     n: "03",
+    icon: "📊",
+    tile: "tile-sky",
     title: "Get one price table",
     body: "Replies are read automatically and turned into a side-by-side comparison with the lowest price highlighted.",
   },
   {
     n: "04",
+    icon: "✅",
+    tile: "tile-orange",
     title: "Approve. Then send.",
     body: "The agent drafts counter-offers and a purchase order. Nothing goes out until a human approves it.",
   },
@@ -55,7 +63,7 @@ export default function Home() {
           </div>
 
           <div>
-            <div className="hero-result mb-5 max-w-sm -rotate-2 rounded-2xl border border-white/80 p-5">
+            <div className="hero-result mb-5 max-w-sm rounded-2xl border border-white/80 p-5">
               <div className="flex items-start justify-between gap-3">
                 <div>
                   <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-slate-500">
@@ -107,7 +115,8 @@ export default function Home() {
       <section className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
         {steps.map((step) => (
           <div key={step.n} className="card">
-            <p className="eyebrow">Step {step.n}</p>
+            <div className={`tile ${step.tile}`}>{step.icon}</div>
+            <p className="eyebrow mt-3">Step {step.n}</p>
             <h2 className="mt-2 text-lg font-bold text-white">{step.title}</h2>
             <p className="mt-2 text-sm leading-relaxed text-slate-400">{step.body}</p>
           </div>
