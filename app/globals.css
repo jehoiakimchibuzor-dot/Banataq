@@ -432,6 +432,18 @@ header.app-header {
 
 ::selection { background: var(--accent-2); color: #fff; }
 
+/* ------------------------------------------------------------------ */
+/* Small text — a little bolder so it stays legible                    */
+/* Only bumps regular/medium small text; already-bold text is untouched. */
+/* ------------------------------------------------------------------ */
+.text-xs:not(.font-bold):not(.font-black):not(.font-extrabold):not(.font-semibold),
+.text-\[10px\]:not(.font-bold):not(.font-black):not(.font-extrabold):not(.font-semibold),
+.text-\[11px\]:not(.font-bold):not(.font-black):not(.font-extrabold):not(.font-semibold),
+.text-\[9px\]:not(.font-bold):not(.font-black):not(.font-extrabold):not(.font-semibold),
+[class*="text-["]:not(.font-bold):not(.font-black):not(.font-extrabold):not(.font-semibold) {
+  font-weight: 600 !important;
+}
+
 /* ================================================================== */
 /* HEADER — top bar with logo, nav tabs and theme toggle               */
 /* ================================================================== */
