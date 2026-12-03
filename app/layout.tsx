@@ -20,6 +20,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <span className="sparkle sparkle-2" />
           <span className="sparkle sparkle-3" />
         </div>
+        <div aria-hidden="true" className="bubble-layer">
+          <span className="bubble bubble-1" />
+          <span className="bubble bubble-2" />
+          <span className="bubble bubble-3" />
+          <span className="bubble bubble-4" />
+          <span className="bubble bubble-5" />
+          <span className="bubble bubble-6" />
+        </div>
         <Header />
         {children}
       </body>
